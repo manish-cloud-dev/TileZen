@@ -22,7 +22,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val saved = prefs.progressFlow.first()
             sound.isMuted = saved.isMuted
-            _uiState.update { it.copy(highScore = saved.highScore, isMuted = saved.isMuted) }
+            _uiState.update {
+                it.copy(
+                    highScore = saved.highScore,
+                    isMuted = saved.isMuted,
+                    activeTheme = saved.theme
+                )
+            }
             startLevel(saved.level, resetScore = true)
         }
     }
@@ -51,7 +57,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         ) return
 
         sound.playTap()
-        val remainingBoard = LevelGenerator.recomputeBlockedState(current.boardTiles.filterNot { it.id == tile.id })
+        val remainingBoard = LevelGenerator.recomputeBlockedState(
+            current.boardTiles.filterNot { it.id == tile.id }
+        )
         val targetSlot = current.trayTiles.size
 
         _uiState.update {
@@ -74,13 +82,22 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
         val (finalTray, bonus) = if (matchIndex >= 0) {
             sound.playMatch()
-            updatedTray.filterIndexed { idx, _ -> idx != matchIndex && idx != updatedTray.lastIndex } to 100
+            updatedTray.filterIndexed { idx, _ ->
+                idx != matchIndex && idx != updatedTray.lastIndex
+            } to 100
         } else {
             updatedTray to 0
         }
 
         val newScore = current.score + bonus
         val newHighScore = maxOf(current.highScore, newScore)
+        val boostersRemaining = current.undoCount + current.hintCount + current.shuffleCount
+        val stars = when {
+            boostersRemaining >= 8 -> 3
+            boostersRemaining >= 5 -> 2
+            else -> 1
+        }
+
         val nextStatus = when {
             current.boardTiles.isEmpty() && finalTray.isEmpty() -> {
                 sound.playWin()
@@ -101,6 +118,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 flyingTile = null,
                 score = newScore,
                 highScore = newHighScore,
+                starsEarned = stars,
                 status = nextStatus
             )
         }
@@ -111,6 +129,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         sound.isMuted = nextMuted
         _uiState.update { it.copy(isMuted = nextMuted) }
         viewModelScope.launch { prefs.setMuted(nextMuted) }
+    }
+
+    fun cycleTheme() {
+        val themes = GameTheme.entries
+        val nextTheme = themes[(themes.indexOf(_uiState.value.activeTheme) + 1) % themes.size]
+        _uiState.update { it.copy(activeTheme = nextTheme) }
+        viewModelScope.launch { prefs.setTheme(nextTheme) }
     }
 
     fun useUndo() {
