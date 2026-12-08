@@ -27,14 +27,23 @@ data class Tile(
 
 enum class GameStatus { PLAYING, PAUSED, LEVEL_COMPLETE, GAME_OVER }
 
+data class FlyingTileAnim(
+    val tile: Tile,
+    val targetSlotIndex: Int
+)
+
 data class GameUiState(
     val level: Int = 1,
     val score: Int = 0,
+    val highScore: Int = 0,
+    val isMuted: Boolean = false,
     val boardTiles: List<Tile> = emptyList(),
     val trayTiles: List<Tile> = emptyList(),
+    val flyingTile: FlyingTileAnim? = null,
     val undoCount: Int = 3,
     val hintCount: Int = 3,
     val shuffleCount: Int = 3,
     val status: GameStatus = GameStatus.PLAYING
 )
+
 
