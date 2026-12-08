@@ -1,6 +1,5 @@
 package com.example.tilezen.ui.components
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
@@ -38,7 +37,11 @@ fun CollectionTray(trayTiles: List<Tile>, theme: GameTheme) {
                     .background(Color(0xFF3E2723)),
                 contentAlignment = Alignment.Center
             ) {
-                AnimatedVisibility(visible = tile != null, enter = scaleIn(), exit = scaleOut()) {
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = tile != null,
+                    enter = scaleIn(),
+                    exit = scaleOut()
+                ) {
                     tile?.let {
                         val iconTint = if (theme == GameTheme.NEON) it.type.neonTint else it.type.tint
                         Box(
