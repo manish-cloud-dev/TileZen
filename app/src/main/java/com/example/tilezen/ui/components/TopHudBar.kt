@@ -5,7 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.automirrored.rounded.ExitToApp
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Stars
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -16,7 +17,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun TopHudBar(level: Int, score: Int, onPauseClick: () -> Unit) {
+fun TopHudBar(
+    level: Int,
+    score: Int,
+    onConfigClick: () -> Unit,
+    onQuitClick: () -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -57,13 +63,31 @@ fun TopHudBar(level: Int, score: Int, onPauseClick: () -> Unit) {
             }
         }
 
-        IconButton(
-            onClick = onPauseClick,
-            modifier = Modifier
-                .size(42.dp)
-                .background(Color(0xFFFFFDF7).copy(alpha = 0.92f), CircleShape)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Rounded.Pause, contentDescription = "Pause", tint = Color(0xFF1B4332))
+            IconButton(
+                onClick = onConfigClick,
+                modifier = Modifier
+                    .size(42.dp)
+                    .background(Color(0xFFFFFDF7).copy(alpha = 0.92f), CircleShape)
+            ) {
+                Icon(Icons.Rounded.Settings, contentDescription = "Config", tint = Color(0xFF1B4332))
+            }
+
+            IconButton(
+                onClick = onQuitClick,
+                modifier = Modifier
+                    .size(42.dp)
+                    .background(Color(0xFFFFFDF7).copy(alpha = 0.92f), CircleShape)
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ExitToApp,
+                    contentDescription = "Quit",
+                    tint = Color(0xFFC62828)
+                )
+            }
         }
     }
 }
