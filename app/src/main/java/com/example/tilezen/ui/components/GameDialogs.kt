@@ -1,6 +1,9 @@
 package com.example.tilezen.ui.components
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.VolumeOff
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -13,6 +16,9 @@ fun GameStatusDialog(
     status: GameStatus,
     level: Int,
     score: Int,
+    highScore: Int,
+    isMuted: Boolean,
+    onToggleMute: () -> Unit,
     onResume: () -> Unit,
     onRestart: () -> Unit,
     onNextLevel: () -> Unit,
@@ -27,23 +33,24 @@ fun GameStatusDialog(
         else -> ""
     }
 
-    val message = when (status) {
-        GameStatus.PAUSED -> "Current Score: $score"
-        GameStatus.LEVEL_COMPLETE -> "Great job! Total Score: $score"
-        GameStatus.GAME_OVER -> "All 5 tray slots filled up. Try again!"
-        else -> ""
-    }
-
     AlertDialog(
         onDismissRequest = { if (status == GameStatus.PAUSED) onResume() },
         title = { Text(title, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(message)
+                Text("Score: $score  •  Best: $highScore")
                 Spacer(Modifier.height(4.dp))
                 when (status) {
                     GameStatus.PAUSED -> {
                         Button(onClick = onResume, modifier = Modifier.fillMaxWidth()) { Text("Resume") }
+                        OutlinedButton(onClick = onToggleMute, modifier = Modifier.fillMaxWidth()) {
+                            Icon(
+                                imageVector = if (isMuted) Icons.Rounded.VolumeOff else Icons.Rounded.VolumeUp,
+                                contentDescription = null
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(if (isMuted) "Sound: Off" else "Sound: On")
+                        }
                         OutlinedButton(onClick = onRestart, modifier = Modifier.fillMaxWidth()) { Text("Restart Level") }
                         TextButton(onClick = onQuit, modifier = Modifier.fillMaxWidth()) { Text("Quit Game") }
                     }
