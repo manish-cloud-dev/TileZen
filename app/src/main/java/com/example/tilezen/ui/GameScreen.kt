@@ -36,7 +36,8 @@ fun GameScreen(gameViewModel: GameViewModel = viewModel()) {
             TopHudBar(
                 level = state.level,
                 score = state.score,
-                onPauseClick = { gameViewModel.setPaused(true) }
+                onConfigClick = { gameViewModel.setPaused(true) },
+                onQuitClick = { activity?.finish() }
             )
             Box(
                 modifier = Modifier
