@@ -32,7 +32,7 @@ fun GameStatusDialog(
     if (status == GameStatus.PLAYING) return
 
     val title = when (status) {
-        GameStatus.PAUSED -> "Game Paused"
+        GameStatus.PAUSED -> "Game Config"
         GameStatus.LEVEL_COMPLETE -> "Level $level Complete!"
         GameStatus.GAME_OVER -> "Out of Space!"
         else -> ""
@@ -62,7 +62,7 @@ fun GameStatusDialog(
                 Spacer(Modifier.height(4.dp))
                 when (status) {
                     GameStatus.PAUSED -> {
-                        Button(onClick = onResume, modifier = Modifier.fillMaxWidth()) { Text("Resume") }
+                        Button(onClick = onResume, modifier = Modifier.fillMaxWidth()) { Text("Back to Game") }
                         OutlinedButton(onClick = onCycleTheme, modifier = Modifier.fillMaxWidth()) {
                             Icon(Icons.Rounded.Palette, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
