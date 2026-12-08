@@ -1,6 +1,5 @@
 package com.example.tilezen.ui.components
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
@@ -14,10 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.tilezen.model.GameTheme
 import com.example.tilezen.model.Tile
 
 @Composable
-fun CollectionTray(trayTiles: List<Tile>) {
+fun CollectionTray(trayTiles: List<Tile>, theme: GameTheme) {
     Row(
         modifier = Modifier
             .padding(horizontal = 20.dp)
@@ -43,18 +43,19 @@ fun CollectionTray(trayTiles: List<Tile>) {
                     exit = scaleOut()
                 ) {
                     tile?.let {
+                        val iconTint = if (theme == GameTheme.NEON) it.type.neonTint else it.type.tint
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .padding(2.dp)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(Color(0xFFFFFDF7)),
+                                .background(theme.tileSurface),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = it.type.icon,
                                 contentDescription = it.type.label,
-                                tint = it.type.tint,
+                                tint = iconTint,
                                 modifier = Modifier.size(30.dp)
                             )
                         }

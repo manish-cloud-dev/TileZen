@@ -8,20 +8,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import com.example.tilezen.model.GameTheme
 
 @Composable
-fun ScenicBackground() {
+fun ScenicBackground(theme: GameTheme) {
     Canvas(modifier = Modifier.fillMaxSize()) {
-        drawRect(
-            brush = Brush.verticalGradient(
-                colors = listOf(
-                    Color(0xFF1B4332),
-                    Color(0xFF2D6A4F),
-                    Color(0xFF74C69D),
-                    Color(0xFFD8F3DC)
-                )
-            )
-        )
+        drawRect(brush = Brush.verticalGradient(colors = theme.skyColors))
         drawCircle(
             color = Color(0xFFFFF3B0).copy(alpha = 0.25f),
             radius = size.width * 0.22f,
@@ -36,7 +28,7 @@ fun ScenicBackground() {
             lineTo(0f, size.height)
             close()
         }
-        drawPath(backRidge, color = Color(0xFF2D6A4F).copy(alpha = 0.45f))
+        drawPath(backRidge, color = Color.Black.copy(alpha = 0.22f))
 
         val frontRidge = Path().apply {
             moveTo(0f, size.height * 0.72f)
@@ -46,6 +38,6 @@ fun ScenicBackground() {
             lineTo(0f, size.height)
             close()
         }
-        drawPath(frontRidge, color = Color(0xFF1B4332).copy(alpha = 0.6f))
+        drawPath(frontRidge, color = Color.Black.copy(alpha = 0.38f))
     }
 }

@@ -27,7 +27,7 @@ fun GameScreen(gameViewModel: GameViewModel = viewModel()) {
     val traySlotWidthPx = with(density) { 60.dp.toPx() }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        ScenicBackground()
+        ScenicBackground(theme = state.activeTheme)
         Column(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -36,7 +36,8 @@ fun GameScreen(gameViewModel: GameViewModel = viewModel()) {
             TopHudBar(
                 level = state.level,
                 score = state.score,
-                onPauseClick = { gameViewModel.setPaused(true) }
+                onConfigClick = { gameViewModel.setPaused(true) },
+                onQuitClick = { activity?.finish() }
             )
             Box(
                 modifier = Modifier
@@ -55,6 +56,7 @@ fun GameScreen(gameViewModel: GameViewModel = viewModel()) {
             ) {
                 TileBoard(
                     tiles = state.boardTiles,
+                    theme = state.activeTheme,
                     onTileClick = { gameViewModel.onTileTap(it) },
                     modifier = Modifier.fillMaxSize()
                 )
@@ -67,7 +69,7 @@ fun GameScreen(gameViewModel: GameViewModel = viewModel()) {
                     )
                 }
             ) {
-                CollectionTray(trayTiles = state.trayTiles)
+                CollectionTray(trayTiles = state.trayTiles, theme = state.activeTheme)
             }
             BoosterBar(
                 undoCount = state.undoCount,
@@ -80,6 +82,7 @@ fun GameScreen(gameViewModel: GameViewModel = viewModel()) {
         }
         FlyingTileOverlay(
             flyingTile = state.flyingTile,
+            theme = state.activeTheme,
             boardOrigin = boardOrigin,
             boardTileSizePx = boardTileSizePx,
             trayOrigin = trayOrigin,
@@ -90,7 +93,10 @@ fun GameScreen(gameViewModel: GameViewModel = viewModel()) {
             level = state.level,
             score = state.score,
             highScore = state.highScore,
+            starsEarned = state.starsEarned,
+            activeTheme = state.activeTheme,
             isMuted = state.isMuted,
+            onCycleTheme = { gameViewModel.cycleTheme() },
             onToggleMute = { gameViewModel.toggleMute() },
             onResume = { gameViewModel.setPaused(false) },
             onRestart = { gameViewModel.startLevel(state.level, resetScore = false) },
